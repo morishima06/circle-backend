@@ -25,15 +25,20 @@ class Application < Rails::Application
   config.load_defaults 6.1
   config.active_record.schema_format = :sql
 
-  config.middleware.use ActionDispatch::Cookies # クッキーを使う
   config.middleware.use ActionDispatch::Flash
 
-  config.session_store :cookie_store,
-    key: '_session_idxxx',
-    same_site: Rails.env.production? ? :none : :lax,
-    secure: Rails.env.production?,
-    httponly: true
+config.session_store :cookie_store,
+  key: "_circle_session",
+  secure: Rails.env.production?,
+  httponly: true,
+  same_site: :none
 
+config.middleware.use ActionDispatch::Cookies
+
+config.middleware.use(
+  config.session_store,
+  config.session_options
+)
   # Rails.application.config.session_options[:key]
 
   # config.middleware.use ActionDispatch::ContentSecurityPolicy::Middleware
