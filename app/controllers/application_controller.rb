@@ -30,4 +30,8 @@ class ApplicationController < ActionController::API
   #     secure: Rails.env.production?
   #   }
   # end
+
+Rails.logger.info("RAILS_ENV=#{Rails.env}")
+Rails.logger.info("PRODUCTION?=#{Rails.env.production?}")
+Rails.logger.info("SESSION_OPTIONS=#{Rails.application.config.session_options.inspect}")  
 end
