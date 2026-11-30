@@ -29,6 +29,12 @@ class Application < Rails::Application
   config.middleware.use ActionDispatch::Session::CookieStore
   config.middleware.use ActionDispatch::Flash
 
+  config.session_store :cookie_store,
+    key: '_session_idxxx',
+    same_site: Rails.env.production? ? :none : :lax,
+    secure: Rails.env.production?,
+    httponly: true
+
   # Rails.application.config.session_options[:key]
 
   # config.middleware.use ActionDispatch::ContentSecurityPolicy::Middleware
