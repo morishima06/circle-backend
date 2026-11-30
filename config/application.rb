@@ -26,7 +26,6 @@ class Application < Rails::Application
   config.active_record.schema_format = :sql
 
   config.middleware.use ActionDispatch::Cookies # クッキーを使う
-  config.middleware.use ActionDispatch::Session::CookieStore
   config.middleware.use ActionDispatch::Flash
 
   config.session_store :cookie_store,
