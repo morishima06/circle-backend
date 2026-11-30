@@ -18,16 +18,16 @@ class ApplicationController < ActionController::API
   include OrderConcern
 
   protect_from_forgery with: :exception
-  before_action :set_csrf_token
+  # before_action :set_csrf_token
 
-  private
+  # private
 
-  def set_csrf_token
-    cookies['CSRF-TOKEN'] = {
-      value: form_authenticity_token,
-      httponly: false,
-      same_site: Rails.env.production? ? :none : :lax,
-      secure: Rails.env.production?
-    }
-  end
+  # def set_csrf_token
+  #   cookies['CSRF-TOKEN'] = {
+  #     value: form_authenticity_token,
+  #     httponly: false,
+  #     same_site: Rails.env.production? ? :none : :lax,
+  #     secure: Rails.env.production?
+  #   }
+  # end
 end
