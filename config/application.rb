@@ -28,23 +28,6 @@ class Application < Rails::Application
   config.middleware.use ActionDispatch::Cookies # クッキーを使う
   config.middleware.use ActionDispatch::Session::CookieStore
   config.middleware.use ActionDispatch::Flash
-  # config.middleware.use ActionDispatch::Session::RedisStore, {
-  #   servers: ["redis://localhost:6379/0/session"],
-  #   key: '_app_session',
-  #   expire_after: 30.days,
-  #   threadsafe: false,
-  #   secure: Rails.env.production?,
-  #   httponly: true,
-  #   same_site: :lax
-  # }
-
-  # SESSIONをREDISに保存する設定
-  #  config.middleware.use ActionDispatch::Session::RedisStore,
-  #  servers: ["redis://localhost:6379/0/session"],
-  #   expire_after: 90.minutes,
-  #   key: "_your_app_session",
-  #   threadsafe: true,
-  #   secure: false  # 開発環境であれば、secureはfalseにする
 
   # Rails.application.config.session_options[:key]
 
