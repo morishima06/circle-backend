@@ -63,7 +63,7 @@ module Api
 
         OrderConfirmedMailerJob.perform_later(order.id)
 
-        cookies.delete(:guest_token)
+        delete_guest_token
 
         render json: {
           complete_token: order.complete_token
