@@ -59,6 +59,28 @@ Rails.application.configure do
 
   config.action_mailer.perform_caching = false
 
+
+config.action_mailer.perform_caching = false
+
+# Resend SMTP
+config.action_mailer.delivery_method = :smtp
+
+config.action_mailer.smtp_settings = {
+  address: 'smtp.resend.com',
+  port: 465,
+  user_name: 'resend',
+  password: ENV.fetch('RESEND_API_KEY'),
+  authentication: :plain,
+  tls: true
+}
+
+config.action_mailer.default_options = {
+  from: 'onboarding@resend.dev'
+}
+
+config.action_mailer.raise_delivery_errors = true
+
+
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
   # config.action_mailer.raise_delivery_errors = false
