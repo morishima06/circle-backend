@@ -1,12 +1,11 @@
 # frozen_string_literal: true
 
 class HealthController < ApplicationController
-
   def show
-      Rails.logger.info('[Log Check] HealthController reached')
+    Rails.logger.info('[Log Check] HealthController reached')
 
     render json: {
-      status: "ok"
+      status: 'ok'
     }, status: :ok
   end
 
@@ -37,6 +36,4 @@ class HealthController < ApplicationController
       message: 'dependency check failed'
     }, status: :service_unavailable
   end
-  
-
 end
