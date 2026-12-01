@@ -11,22 +11,20 @@ module Api
             auth_hash = request.env['omniauth.auth']
 
             unless auth_hash
-              redirect_to 'http://localhost:3000/login?error=auth_failed'
+              redirect_to "#{frontend_url}/login?error=auth_failed"
               return
             end
 
-            customer = Customer.find_or_create_from_auth_hash(auth_hash)
+            customer = Customer.find_or_create_from_omniauth(auth_hash)
 
             unless customer
-              redirect_to 'http://localhost:3000/login?error=create_failed'
+              redirect_to "#{frontend_url}/login?error=create_failed"
               return
             end
 
             sign_in(:customer, customer)
 
             set_signed_in_cookie
-
-            guest_token = cookies.encrypted[:guest_token]
 
             Rails.logger.debug 'GUEST TOKEN'
             Rails.logger.debug guest_token
@@ -35,7 +33,7 @@ module Api
 
             cookies.delete(:guest_token)
 
-            redirect_to 'http://localhost:3000/customer'
+            redirect_to "#{frontend_url}/customer"
           end
         end
       end
