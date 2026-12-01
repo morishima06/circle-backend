@@ -15,7 +15,7 @@ module Api
 
               customer.update!(last_verified_at: Time.current)
 
-              Carts::MergeGuestCartService.new(customer, guest_token).call if guest_token.present?
+              ::Carts::MergeGuestCartService.new(customer, guest_token).call if guest_token.present?
             end
 
             set_signed_in_cookie
