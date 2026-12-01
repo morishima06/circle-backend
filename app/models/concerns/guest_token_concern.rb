@@ -3,21 +3,49 @@
 module GuestTokenConcern
   extend ActiveSupport::Concern
 
-  included do
-    before_action :refresh_guest_token
-  end
-
   private
 
-  def refresh_guest_token
-    return if cookies[:guest_token].blank?
+  def guest_token
+    cookies.encrypted[:guest_token]
+  end
 
-    cookies[:guest_token] = {
-      value: cookies[:guest_token],
-      expires: 1.day.from_now,
+  def delete_guest_token
+    cookies.delete(:guest_token)
+  end
+
+  def ensure_guest_token
+    token = guest_token
+
+    if token.present?
+      refresh_guest_token(token)
+    else
+      create_guest_token
+    end
+  end
+
+  def create_guest_token
+    token = SecureRandom.urlsafe_base64(32)
+    set_guest_token(token)
+    token
+  end
+
+  def refresh_guest_token(token)
+    set_guest_token(token)
+  end
+
+  def extend_guest_token_expiry
+    token = guest_token
+    refresh_guest_token(token) if token.present?
+  end
+
+  def set_guest_token(token)
+    cookies.encrypted[:guest_token] = {
+      value: token,
+      expires: 30.days.from_now,
       httponly: true,
       secure: Rails.env.production?,
-      same_site: :lax
+      same_site: Rails.env.production? ? :none : :lax,
+      path: '/'
     }
   end
 end

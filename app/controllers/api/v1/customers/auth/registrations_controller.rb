@@ -15,13 +15,11 @@ module Api
 
               customer.update!(last_verified_at: Time.current)
 
-              guest_token = cookies[:guest_token]
-
               Carts::MergeGuestCartService.new(customer, guest_token).call if guest_token.present?
             end
 
             set_signed_in_cookie
-            cookies.delete(:guest_token) if guest_token.present?
+            delete_guest_token if guest_token.present?
 
             head :created
           end
