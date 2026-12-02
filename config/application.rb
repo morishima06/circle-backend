@@ -38,14 +38,18 @@ class Application < Rails::Application
   #   same_site: :lax
   # }
 
-  # SESSIONをREDISに保存する設定
-  #  config.middleware.use ActionDispatch::Session::RedisStore,
-  #  servers: ["redis://localhost:6379/0/session"],
-  #   expire_after: 90.minutes,
-  #   key: "_your_app_session",
-  #   threadsafe: true,
-  #   secure: false  # 開発環境であれば、secureはfalseにする
+  config.session_store :cookie_store,
+                       key: '_circle_session',
+                       secure: Rails.env.production?,
+                       httponly: true,
+                       same_site: :none
 
+  config.middleware.use ActionDispatch::Cookies
+
+  config.middleware.use(
+    config.session_store,
+    config.session_options
+  )
   # Rails.application.config.session_options[:key]
 
   # config.middleware.use ActionDispatch::ContentSecurityPolicy::Middleware
