@@ -11,13 +11,19 @@ class HealthController < ApplicationController
 
   # DB・Redisの接続確認
   def ready
-    database_ok = ActiveRecord::Base.connection.active?
-
-    redis_ok = Sidekiq.redis do |redis|
-      redis.ping == 'PONG'
+    database_ok = check_dependency('database') do
+      ActiveRecord::Base.connection.active?
     end
 
-    sidekiq_ok = Sidekiq::ProcessSet.new.size.positive?
+    redis_ok = check_dependency('redis') do
+      Sidekiq.redis do |redis|
+        redis.ping == 'PONG'
+      end
+    end
+
+    sidekiq_ok = check_dependency('sidekiq') do
+      Sidekiq::ProcessSet.new.size.positive?
+    end
 
     if database_ok && redis_ok && sidekiq_ok
       render json: {
@@ -34,10 +40,16 @@ class HealthController < ApplicationController
         sidekiq: sidekiq_ok ? 'ok' : 'error'
       }, status: :service_unavailable
     end
-  rescue StandardError
-    render json: {
-      status: 'error',
-      message: 'dependency check failed'
-    }, status: :service_unavailable
+  end
+
+  private
+
+  def check_dependency(name)
+    yield
+  rescue StandardError => e
+    Rails.logger.error(
+      "[Health Check] #{name} failed: #{e.class}: #{e.message}"
+    )
+    false
   end
 end
