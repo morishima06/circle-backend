@@ -27,18 +27,18 @@ class Application < Rails::Application
 
   config.middleware.use ActionDispatch::Flash
 
-config.session_store :cookie_store,
-  key: "_circle_session",
-  secure: Rails.env.production?,
-  httponly: true,
-  same_site: :none
+  config.session_store :cookie_store,
+                       key: '_circle_session',
+                       secure: Rails.env.production?,
+                       httponly: true,
+                       same_site: :none
 
-config.middleware.use ActionDispatch::Cookies
+  config.middleware.use ActionDispatch::Cookies
 
-config.middleware.use(
-  config.session_store,
-  config.session_options
-)
+  config.middleware.use(
+    config.session_store,
+    config.session_options
+  )
   # Rails.application.config.session_options[:key]
 
   # config.middleware.use ActionDispatch::ContentSecurityPolicy::Middleware

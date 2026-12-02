@@ -17,17 +17,21 @@ class HealthController < ApplicationController
       redis.ping == 'PONG'
     end
 
-    if database_ok && redis_ok
+    sidekiq_ok = Sidekiq::ProcessSet.new.size.positive?
+
+    if database_ok && redis_ok && sidekiq_ok
       render json: {
         status: 'ok',
         database: 'ok',
-        redis: 'ok'
+        redis: 'ok',
+        sidekiq: 'ok'
       }, status: :ok
     else
       render json: {
         status: 'error',
         database: database_ok ? 'ok' : 'error',
-        redis: redis_ok ? 'ok' : 'error'
+        redis: redis_ok ? 'ok' : 'error',
+        sidekiq: sidekiq_ok ? 'ok' : 'error'
       }, status: :service_unavailable
     end
   rescue StandardError
