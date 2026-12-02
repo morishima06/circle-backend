@@ -25,18 +25,7 @@ class Application < Rails::Application
   config.load_defaults 6.1
   config.active_record.schema_format = :sql
 
-  config.middleware.use ActionDispatch::Cookies # クッキーを使う
-  config.middleware.use ActionDispatch::Session::CookieStore
   config.middleware.use ActionDispatch::Flash
-  # config.middleware.use ActionDispatch::Session::RedisStore, {
-  #   servers: ["redis://localhost:6379/0/session"],
-  #   key: '_app_session',
-  #   expire_after: 30.days,
-  #   threadsafe: false,
-  #   secure: Rails.env.production?,
-  #   httponly: true,
-  #   same_site: :lax
-  # }
 
   config.session_store :cookie_store,
                        key: '_circle_session',

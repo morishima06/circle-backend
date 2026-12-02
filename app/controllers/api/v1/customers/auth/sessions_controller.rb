@@ -20,7 +20,7 @@ module Api
             sign_out(current_customer)
 
             delete_signed_in_cookie
-            cookies.delete(:guest_token)
+            delete_guest_token
 
             head :no_content
           end
@@ -79,7 +79,6 @@ module Api
 
             set_signed_in_cookie
 
-            guest_token = cookies.encrypted[:guest_token]
             ::Carts::MergeGuestCartService.new(customer, guest_token).call
           end
 

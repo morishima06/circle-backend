@@ -93,6 +93,9 @@ Rails.application.routes.draw do
       post '/payments/reserve_stock', to: 'payments#reserve_stock'
       get '/payments/stripe_key', to: 'payments#stripe_key'
 
+      # csrf
+      get 'csrf', to: 'csrf#show'
+
       # Customer authentication
       devise_scope :customer do
         get '/current_customer',
