@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'sidekiq/api'
+
 class HealthController < ApplicationController
   def show
     Rails.logger.info('[Log Check] HealthController reached')
