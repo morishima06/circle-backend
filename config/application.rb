@@ -29,9 +29,9 @@ class Application < Rails::Application
 
   config.session_store :cookie_store,
                        key: '_circle_session',
-                       secure: Rails.env.production?,
                        httponly: true,
-                       same_site: :none
+                       secure: Rails.env.production?,
+                       same_site: Rails.env.production? ? :none : :lax,
 
   config.middleware.use ActionDispatch::Cookies
 
