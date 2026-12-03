@@ -72,7 +72,7 @@ module Api
               expires: 30.days,
               httponly: true,
               secure: Rails.env.production?,
-              same_site: :lax
+              same_site: Rails.env.production? ? :none : :lax
             }
           end
 
