@@ -105,7 +105,10 @@ module Api
 
             session[:pre_2fa_customer_id] = customer.id
 
-            CustomerMailer.send_otp(customer, otp).deliver_now
+            CustomerMailer.send_otp_email(
+              customer.email,
+              otp
+            ).deliver_now
           end
 
           def two_factor_required?(customer)
