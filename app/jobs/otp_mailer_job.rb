@@ -4,6 +4,6 @@ class OtpMailerJob < ApplicationJob
   queue_as :default
 
   def perform(email, otp)
-    CustomerMailer.send_otp_email(email, otp).deliver_later
+    CustomerMailer.send_otp_email(email, otp).deliver_now
   end
 end

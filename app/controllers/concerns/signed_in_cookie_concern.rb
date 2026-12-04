@@ -6,9 +6,11 @@ module SignedInCookieConcern
   def set_signed_in_cookie
     cookies[:is_signed_in] = {
       value: 'true',
-      httponly: false,
+      httponly: true,
       secure: Rails.env.production?,
-      same_site: :lax
+      same_site: Rails.env.production? ? :none : :lax,
+      path: '/'
+
     }
   end
 
