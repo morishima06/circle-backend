@@ -43,7 +43,7 @@ module Api
             )
           end
 
-          ShipmentMailer.shipped(order).deliver_now
+          ShipmentMailer.shipped(order).deliver_later
 
           render status: :ok
         end
