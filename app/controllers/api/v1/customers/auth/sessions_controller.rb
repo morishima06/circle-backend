@@ -105,7 +105,7 @@ module Api
 
             session[:pre_2fa_customer_id] = customer.id
 
-            CustomerMailer.send_otp_email(
+            CustomerMailer.send_otp(
               customer.email,
               otp
             ).deliver_now
