@@ -27,7 +27,9 @@ class CustomerMailer < ApplicationMailer
   end
 
   def send_otp(email, otp)
+    @email = email
     @otp = otp
-    mail(to: email)
+
+    mail(to: @email)
   end
 end
