@@ -108,7 +108,7 @@ module Api
             CustomerMailer.send_otp(
               customer.email,
               otp
-            ).deliver_now
+            ).deliver_later
           end
 
           def two_factor_required?(customer)

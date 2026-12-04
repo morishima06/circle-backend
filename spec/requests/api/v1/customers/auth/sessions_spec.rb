@@ -91,7 +91,7 @@ RSpec.describe 'POST /api/v1/customers/login', type: :request do
         .and_return(false)
 
       allow(CustomerMailer)
-        .to receive_message_chain(:send_otp, :deliver_now)
+        .to receive_message_chain(:send_otp, :deliver_later)
     end
 
     it '2FAを要求する' do
