@@ -10,11 +10,15 @@ module SignedInCookieConcern
       secure: Rails.env.production?,
       same_site: Rails.env.production? ? :none : :lax,
       path: '/'
-
     }
   end
 
   def delete_signed_in_cookie
-    cookies.delete(:is_signed_in)
+    cookies.delete(
+      :is_signed_in,
+      path: '/',
+      secure: Rails.env.production?,
+      same_site: Rails.env.production? ? :none : :lax
+    )
   end
 end
