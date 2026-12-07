@@ -31,7 +31,7 @@ class Application < Rails::Application
                        key: '_circle_session',
                        httponly: true,
                        secure: Rails.env.production?,
-                       same_site: Rails.env.production? ? :none : :lax
+                       same_site: :lax
 
   config.middleware.use ActionDispatch::Cookies
 
