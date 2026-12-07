@@ -8,7 +8,7 @@ module SignedInCookieConcern
       value: 'true',
       httponly: true,
       secure: Rails.env.production?,
-      same_site: Rails.env.production? ? :none : :lax,
+      same_site: :lax,
       path: '/'
     }
   end
@@ -18,7 +18,7 @@ module SignedInCookieConcern
       :is_signed_in,
       path: '/',
       secure: Rails.env.production?,
-      same_site: Rails.env.production? ? :none : :lax
+      same_site: :lax
     )
   end
 end

@@ -44,7 +44,7 @@ module GuestTokenConcern
       expires: 30.days.from_now,
       httponly: true,
       secure: Rails.env.production?,
-      same_site: Rails.env.production? ? :none : :lax,
+      same_site: :lax,
       path: '/'
     }
   end
