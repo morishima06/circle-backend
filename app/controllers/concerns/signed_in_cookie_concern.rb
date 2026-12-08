@@ -8,6 +8,7 @@ module SignedInCookieConcern
       value: 'true',
       httponly: true,
       secure: Rails.env.production?,
+      domain: '.circle-shop.party',
       same_site: :lax,
       path: '/'
     }
@@ -16,6 +17,7 @@ module SignedInCookieConcern
   def delete_signed_in_cookie
     cookies.delete(
       :is_signed_in,
+      domain: '.circle-shop.party',
       path: '/',
       secure: Rails.env.production?,
       same_site: :lax

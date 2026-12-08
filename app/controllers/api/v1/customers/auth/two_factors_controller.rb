@@ -71,6 +71,7 @@ module Api
               value: token,
               expires: 30.days,
               httponly: true,
+              domain: '.circle-shop.party',
               secure: Rails.env.production?,
               same_site: Rails.env.production? ? :none : :lax
             }
