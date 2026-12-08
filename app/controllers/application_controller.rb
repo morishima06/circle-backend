@@ -24,7 +24,7 @@ class ApplicationController < ActionController::API
     cookies['CSRF-TOKEN'] = {
       value: form_authenticity_token,
       httponly: false,
-      same_site: Rails.env.production? ? :none : :lax,
+      same_site: :lax,
       secure: Rails.env.production?
     }
   end
