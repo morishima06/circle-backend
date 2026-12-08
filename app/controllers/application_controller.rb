@@ -24,6 +24,7 @@ class ApplicationController < ActionController::API
     cookies['CSRF-TOKEN'] = {
       value: form_authenticity_token,
       httponly: false,
+      domain: '.circle-shop.party',
       same_site: :lax,
       secure: Rails.env.production?
     }
