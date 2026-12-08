@@ -3,7 +3,8 @@
 allowed_origins =
   if Rails.env.production?
     [
-      ENV.fetch('FRONTEND_URL')
+      ENV.fetch('FRONTEND_URL'),
+      %r{\Ahttps://circle-frontend-[a-z0-9-]+-morishima\.vercel\.app\z}
     ]
   else
     ['http://localhost:3000']
