@@ -30,6 +30,10 @@ class CustomerMailer < ApplicationMailer
     @email = email
     @otp = otp
 
-    mail(to: @email)
+    mail(
+      to: @email,
+      from: 'noreply@circle-shop.party',
+      subject: 'LOGIN認証コード'
+    )
   end
 end
