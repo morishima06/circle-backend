@@ -73,10 +73,6 @@ Rails.application.configure do
     tls: true
   }
 
-  config.action_mailer.default_options = {
-    from: 'onboarding@resend.dev'
-  }
-
   config.action_mailer.raise_delivery_errors = true
 
   # Ignore bad email addresses and do not raise email delivery errors.
