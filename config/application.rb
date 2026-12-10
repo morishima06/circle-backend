@@ -31,7 +31,7 @@ class Application < Rails::Application
                        key: '_circle_session',
                        httponly: true,
                        secure: Rails.env.production?,
-                       domain: '.circle-shop.party',
+                       domain: Rails.env.production? ? '.circle-shop.party' : nil,
                        same_site: :lax
 
   config.middleware.use ActionDispatch::Cookies

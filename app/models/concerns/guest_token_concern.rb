@@ -43,8 +43,8 @@ module GuestTokenConcern
       value: token,
       expires: 30.days.from_now,
       httponly: true,
-      domain: '.circle-shop.party',
       secure: Rails.env.production?,
+      domain: Rails.env.production? ? '.circle-shop.party' : nil,
       same_site: :lax,
       path: '/'
     }
