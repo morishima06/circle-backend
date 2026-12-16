@@ -6,17 +6,17 @@ Rails.application.routes.draw do
   get '/ready', to: 'health#ready'
   # Customer authentication (Devise)
   devise_for :customers,
-             path: 'api/v1',
+             path: 'api/v1/customers/auth',
              path_names: {
-               sign_in: 'customers/login',
-               sign_out: 'customers/logout'
+               sign_in: 'login',
+               sign_out: 'logout'
              },
              controllers: {
                sessions: 'api/v1/customers/auth/sessions',
+               passwords: 'api/v1/customers/auth/passwords',
                omniauth_callbacks: 'api/v1/customers/auth/omniauth_callbacks'
-             }
-
-  # Admin authentication (Devise)
+             },
+             skip: %i[registrations confirmations unlocks] # Admin authentication (Devise)
   devise_for :admin,
              path: 'api/v1/admin',
              path_names: {
@@ -26,6 +26,10 @@ Rails.application.routes.draw do
              controllers: {
                sessions: 'api/v1/admin/sessions'
              }
+  devise_scope :customer do
+    get 'api/v1/customers/auth/password/validate',
+        to: 'api/v1/customers/auth/passwords#validate'
+  end
 
   # API v1
   namespace :api do
