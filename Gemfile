@@ -3,9 +3,11 @@
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '3.2.3'
+ruby '3.4.13'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails', branch: 'main'
+gem 'csv'
+gem 'mutex_m'
 gem 'rails', '~> 6.1.7', '>= 6.1.7.7'
 # Use postgresql as the database for Active Record
 gem 'pg', '~> 1.1'
