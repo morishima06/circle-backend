@@ -1,4 +1,4 @@
-\restrict 6ZJjFQ0RbJ6R193IyaS0Iv9JNsmR5JYDIYwQSp2MUb2QlmAn44JDPYeinMpgLux
+\restrict 8nH7YapaERYZcgv9DROaCwdFFh3Hj8WRybKallqcF0c4BIUPcrIIp9ozkAsZbHJ
 
 -- Dumped from database version 14.13 (Debian 14.13-1.pgdg120+1)
 -- Dumped by pg_dump version 14.25 (Debian 14.25-1.pgdg12+1)
@@ -77,7 +77,7 @@ CREATE TABLE public.active_storage_blobs (
     metadata text,
     service_name character varying NOT NULL,
     byte_size bigint NOT NULL,
-    checksum character varying NOT NULL,
+    checksum character varying,
     created_at timestamp without time zone NOT NULL
 );
 
@@ -1982,7 +1982,7 @@ ALTER TABLE ONLY public.products
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 6ZJjFQ0RbJ6R193IyaS0Iv9JNsmR5JYDIYwQSp2MUb2QlmAn44JDPYeinMpgLux
+\unrestrict 8nH7YapaERYZcgv9DROaCwdFFh3Hj8WRybKallqcF0c4BIUPcrIIp9ozkAsZbHJ
 
 SET search_path TO "$user", public;
 
@@ -2014,6 +2014,9 @@ INSERT INTO "schema_migrations" (version) VALUES
 ('20260515211737'),
 ('20260523074716'),
 ('20260907213744'),
-('20260918210758');
+('20260918210758'),
+('20261224143937'),
+('20261224143938'),
+('20261224143939');
 
 
