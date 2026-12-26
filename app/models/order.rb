@@ -9,7 +9,7 @@ class Order < ApplicationRecord
   before_validation :generate_complete_token, on: :create
   before_validation :set_expires_at, on: :create
 
-  enum status: {
+  enum :status, {
     pending: 'pending',
     confirmed: 'confirmed',
     shipped: 'shipped',
