@@ -105,6 +105,9 @@ GEM
     brakeman (8.1.1)
       racc
     builder (3.3.0)
+    bullet (8.3.1)
+      activesupport (>= 3.0.0)
+      uniform_notifier (~> 1.11)
     bundler-audit (0.9.3)
       bundler (>= 1.2.0)
       thor (~> 1.0)
@@ -408,6 +411,7 @@ GEM
       concurrent-ruby (~> 1.0)
     unicode (0.4.4.5)
     unicode-display_width (1.8.0)
+    uniform_notifier (1.18.1)
     uri (1.0.2)
     user_agent_parser (2.18.0)
     useragent (0.16.11)
@@ -432,6 +436,7 @@ DEPENDENCIES
   bcrypt
   bootsnap (>= 1.4.4)
   brakeman
+  bullet
   bundler-audit
   byebug
   csv
