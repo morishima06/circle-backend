@@ -12,7 +12,7 @@ gem 'rails', '~> 8.1.0'
 # Use postgresql as the database for Active Record
 gem 'pg', '~> 1.1'
 # Use Puma as the app server
-gem 'puma', '~> 5.0'
+gem 'puma', '~> 8.1.3'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 # gem 'jbuilder', '~> 2.7'
 # Use Redis adapter to run Action Cable in production
@@ -31,7 +31,7 @@ gem 'ancestry'
 gem 'bcrypt'
 gem 'dotenv-rails'
 gem 'foreman'
-gem 'omniauth', '~> 1.9.1'
+gem 'omniauth', '~> 2.4'
 gem 'omniauth-google-oauth2', '< 1.0.0'
 gem 'omniauth-rails_csrf_protection'
 gem 'rack-cors'
@@ -43,7 +43,7 @@ gem 'sidekiq-scheduler'
 gem 'aws-sdk-s3', require: false
 gem 'devise-i18n'
 gem 'devise-two-factor'
-gem 'image_processing', '~> 1.2'
+gem 'image_processing', '~> 2.0'
 gem 'kaminari'
 gem 'pg_search'
 gem 'rails-i18n', '~> 8.1.0'
@@ -64,15 +64,15 @@ end
 group :development do
   gem 'listen', '~> 3.3'
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
+  gem 'brakeman', require: false
+  gem 'bullet'
+  gem 'bundler-audit', require: false
   gem 'faker'
   gem 'hirb'
   gem 'hirb-unicode-steakknife'
-  gem 'spring'
-  gem 'bullet'
-  gem 'brakeman', require: false
-  gem 'bundler-audit', require: false
   gem 'rubocop', require: false
   gem 'rubocop-rails', require: false
+  gem 'spring'
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
