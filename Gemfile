@@ -69,6 +69,8 @@ group :development do
   gem 'hirb-unicode-steakknife'
   gem 'spring'
 
+  gem 'brakeman', require: false
+  gem 'bundler-audit', require: false
   gem 'rubocop', require: false
   gem 'rubocop-rails', require: false
 end
