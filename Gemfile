@@ -68,7 +68,7 @@ group :development do
   gem 'hirb'
   gem 'hirb-unicode-steakknife'
   gem 'spring'
-
+  gem 'bullet'
   gem 'brakeman', require: false
   gem 'bundler-audit', require: false
   gem 'rubocop', require: false
