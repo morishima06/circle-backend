@@ -30,3 +30,6 @@
 
 # Ignore IRB history
 .irb_history
+
+# Ignore macOS system files
+.DS_Store

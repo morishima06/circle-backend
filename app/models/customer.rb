@@ -13,7 +13,7 @@ class Customer < ApplicationRecord
   has_one :profile, dependent: :destroy
   has_many :oauth_identities, dependent: :destroy
 
-  enum status: {
+  enum :status, {
     active: 'active',
     suspended: 'suspended',
     banned: 'banned',
