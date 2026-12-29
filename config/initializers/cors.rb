@@ -1,13 +1,19 @@
 # frozen_string_literal: true
 
 allowed_origins =
-  if Rails.env.production?
+  case Rails.env
+  when 'production'
     [
-      ENV.fetch('FRONTEND_URL'),
+      'https://circle-shop.party'
+    ]
+  when 'staging'
+    [
       %r{\Ahttps://circle-frontend-[a-z0-9-]+-morishima\.vercel\.app\z}
     ]
   else
-    ['http://localhost:3000']
+    [
+      'http://localhost:3000'
+    ]
   end
 
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
