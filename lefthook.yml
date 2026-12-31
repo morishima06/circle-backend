@@ -4,3 +4,8 @@ pre-commit:
     rubocop:
       glob: '*.rb'
       run: bundle exec rubocop {staged_files}
+
+    yaml-check:
+      glob: '*.{yml,yaml}'
+      run: >-
+        ruby -ryaml -e 'ARGV.each { |f| YAML.parse_file(f); puts "OK: #{f}" }' {staged_files}
