@@ -1,6 +1,8 @@
-# Lefthook pre-commit testpre-commit:
-parallel: true
-commands:
-  rubocop:
-    glob: '*.rb'
-    run: bundle exec rubocop {staged_files}
+# Lefthook configuration
+
+pre-commit:
+  parallel: true
+  commands:
+    rubocop:
+      glob: '*.rb'
+      run: bundle exec rubocop {staged_files}
