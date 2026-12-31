@@ -196,6 +196,7 @@ GEM
       activerecord
       kaminari-core (= 1.2.2)
     kaminari-core (1.2.2)
+    lefthook (2.3.3)
     listen (3.9.0)
       rb-fsevent (~> 0.10, >= 0.10.3)
       rb-inotify (~> 0.9, >= 0.9.10)
@@ -453,6 +454,7 @@ DEPENDENCIES
   hirb-unicode-steakknife
   image_processing (~> 2.0)
   kaminari
+  lefthook
   listen (~> 3.3)
   mutex_m
   omniauth (~> 2.4)
