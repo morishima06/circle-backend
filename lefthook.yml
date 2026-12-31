@@ -1,5 +1,3 @@
-# Lefthook configuration
-
 pre-commit:
   parallel: true
   commands:
