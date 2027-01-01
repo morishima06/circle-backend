@@ -1,0 +1,3 @@
+Rails/SkipsModelValidations:
+  Exclude:
+    - 'db/migrate/20261224143937_add_service_name_to_active_storage_blobs.active_storage.rb'

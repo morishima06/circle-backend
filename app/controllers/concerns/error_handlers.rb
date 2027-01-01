@@ -67,7 +67,7 @@ module ErrorHandlers
     Rails.logger.error(error.backtrace.join("\n"))
 
     message =
-      if Rails.env.test? || Rails.env.development?
+      if Rails.env.local?
         "#{error.class}: #{error.message}"
       else
         'エラーが発生しました。しばらくしてからお試しください'
